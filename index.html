@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lively Wallpaper Preview</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #1e3c72, #2a5298);
+      overflow: hidden;
+      cursor: none; /* Hide default cursor for effect */
+    }
+
+    .circle {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="circle" id="circle"></div>
+
+  <script>
+    const circle = document.getElementById("circle");
+
+    document.addEventListener("mousemove", (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+
+      // Move circle to cursor
+      circle.style.left = `${x}px`;
+      circle.style.top = `${y}px`;
+
+      // Add a scaling pulse effect
+      circle.style.transform = `translate(-50%, -50%) scale(${1 + Math.random() * 0.5})`;
+
+      // Background gradient reacts to cursor position
+      const xPercent = x / window.innerWidth;
+      const yPercent = y / window.innerHeight;
+      document.body.style.background = `radial-gradient(circle at ${xPercent * 100}% ${yPercent * 100}%, #ff9a9e, #2a5298)`;
+    });
+  </script>
+</body>
+</html>
